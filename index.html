@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>高中历史大题答题术语速查库</title>
+  <link rel="stylesheet" href="./styles.css?v=20261208_6" />
+</head>
+<body class="print-compact view-subjective">
+  <div class="app-shell">
+    <!-- 顶部栏 -->
+    <header class="topbar no-print">
+      <div class="topbar-inner">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20"/><path d="M8 7h8"/><path d="M8 11h6"/></svg>
+          </div>
+          <div class="brand-text">
+            <h1>高中历史大题答题术语速查库</h1>
+            <p id="statsLine">点选 时代 × 类型 × 题型，直接出主观题得分术语</p>
+          </div>
+        </div>
+
+        <div class="toolbar-actions">
+          <div class="print-mode-switch" role="group" aria-label="打印详细程度">
+            <button type="button" class="mode-btn is-active" data-print-mode="compact" id="btnModeCompact">
+              精简背诵版
+            </button>
+            <button type="button" class="mode-btn" data-print-mode="full" id="btnModeFull">
+              完整讲评版
+            </button>
+          </div>
+
+          <button type="button" class="action-btn action-secondary" id="btnCopyVisible" title="复制当前筛选出的所有核心术语">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+            <span>复制当前术语</span>
+          </button>
+
+          <button type="button" class="action-btn action-secondary" id="btnPrintSelected" title="只打印加入打印清单的卡片">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+            <span>打印清单</span>
+            <span class="badge-count" id="selectedCountBadge">0</span>
+          </button>
+
+          <button type="button" class="action-btn action-primary" id="btnPrintVisible" title="将当前筛选结果排版为A4纸直接打印或存为PDF">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6"/><rect x="6" y="14" width="12" height="8" rx="1"/></svg>
+            <span>打印当前结果</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- 三维点选筛选区 -->
+    <section class="filter-panel no-print" aria-label="三维筛选控制区">
+      <div class="search-row">
+        <div class="search-box">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <input type="search" id="searchInput" placeholder="直接搜史实或术语，例如：一条鞭法、科技、交子、三三制、民族国家" autocomplete="off" />
+        </div>
+        <button type="button" class="reset-btn" id="btnReset">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+          <span>重置筛选</span>
+        </button>
+      </div>
+
+      <div class="dimension-grid">
+        <div class="dimension-row">
+          <div class="dimension-label">
+            <span class="dim-step">1</span>
+            <span>选择时代</span>
+          </div>
+          <div class="pill-track" id="eraTrack" role="radiogroup" aria-label="选择时代">
+            <div class="pill-indicator" aria-hidden="true"></div>
+          </div>
+        </div>
+
+        <div class="dimension-row">
+          <div class="dimension-label">
+            <span class="dim-step">2</span>
+            <span>选择类型</span>
+          </div>
+          <div class="pill-track" id="themeTrack" role="radiogroup" aria-label="选择类型">
+            <div class="pill-indicator" aria-hidden="true"></div>
+          </div>
+        </div>
+
+        <div class="dimension-row">
+          <div class="dimension-label">
+            <span class="dim-step">3</span>
+            <span>选择题型</span>
+          </div>
+          <div class="pill-track" id="qtypeTrack" role="radiogroup" aria-label="选择题型">
+            <div class="pill-indicator" aria-hidden="true"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="active-summary">
+        <div class="summary-left">
+          <span class="summary-label">当前条件</span>
+          <span class="summary-text" id="activeSummaryText">全部时代 · 全部类型 · 全部题型</span>
+        </div>
+        <div class="summary-right">
+          <span id="matchCountText">匹配 0 张专题术语卡</span>
+          <button type="button" class="text-link-btn" id="btnClearSelection" hidden>清空打印清单</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 打印专用抬头（屏幕隐藏，打印显示） -->
+    <header class="print-only-header" id="printHeader">
+      <div class="print-title-row">
+        <h2>高中历史大题答题术语速查单</h2>
+        <span class="print-mode-tag" id="printModeTag">精简背诵版</span>
+      </div>
+      <div class="print-meta-row">
+        <span id="printFilterMeta">筛选条件：全部时代 · 全部类型 · 全部题型</span>
+        <span id="printDateMeta"></span>
+      </div>
+    </header>
+
+    <!-- 主内容展示区 -->
+    <main class="content-area" id="mainContent">
+      <section class="guide-section" id="patternSection" hidden></section>
+      <section class="guide-section" id="eraTemplateSection" hidden></section>
+
+      <section class="cards-section">
+        <div class="section-head no-print">
+          <h2>专题答题术语卡</h2>
+          <span class="section-tip" id="cardsHint">点击卡片右上角可一键复制，或勾选加入打印清单</span>
+        </div>
+        <div class="cards-grid" id="cardsGrid"></div>
+        <div class="empty-state" id="emptyState" hidden>
+          <p class="empty-title">当前三维组合下没有精确匹配的专题卡</p>
+          <p class="empty-desc">建议把“时代”或“题型”放宽为“全部”，或清空搜索词后重试</p>
+          <button type="button" class="action-btn action-primary" id="btnEmptyReset">显示全部术语卡</button>
+        </div>
+      </section>
+    </main>
+
+    <div class="toast no-print" id="toast" role="status" aria-live="polite" hidden></div>
+  </div>
+
+  <!-- Lucide Icons (ISC License) inline SVGs are embedded directly in HTML/JS -->
+  <script src="./data/subjective-bundle.js?v=20261208_6"></script>
+  <script src="./app.js?v=20261208_6"></script>
+</body>
+</html>

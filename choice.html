@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>高中历史选择题专业术语速查词典</title>
+  <link rel="stylesheet" href="./styles.css?v=20261208_6" />
+</head>
+<body class="print-compact print-hide-answers view-choice">
+  <div class="app-shell">
+    <!-- 顶部栏 -->
+    <header class="topbar no-print">
+      <div class="topbar-inner">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+          </div>
+          <div class="brand-text">
+            <h1>高中历史选择题专业术语速查词典</h1>
+            <p id="statsLine">24期完整分期 · 专业术语白话释义 · 触发信号 · 易混边界</p>
+          </div>
+        </div>
+
+        <div class="toolbar-actions">
+          <div class="print-mode-switch" role="group" aria-label="打印详细程度">
+            <button type="button" class="mode-btn is-active" data-print-mode="compact" id="btnModeCompact">
+              精简背诵版
+            </button>
+            <button type="button" class="mode-btn" data-print-mode="full" id="btnModeFull">
+              完整讲评版
+            </button>
+          </div>
+
+          <button type="button" class="action-btn action-secondary" id="btnOnlyHot" aria-pressed="false" title="只筛选展示高考高频必考带星号术语">
+            <span class="hot-star" aria-hidden="true">★</span>
+            <span>只看高频必考</span>
+          </button>
+
+          <button type="button" class="action-btn action-secondary" id="btnTogglePrintAns" aria-pressed="false" title="打印完整讲评版时是否同时打印例题答案与解析">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+            <span>打印附答案</span>
+          </button>
+
+          <button type="button" class="action-btn action-secondary" id="btnCopyVisible" title="复制当前筛选出的所有速判对照表">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+            <span>复制当前词库</span>
+          </button>
+
+          <button type="button" class="action-btn action-secondary" id="btnPrintSelected" title="只打印加入打印清单的词库">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+            <span>打印清单</span>
+            <span class="badge-count" id="selectedCountBadge">0</span>
+          </button>
+
+          <button type="button" class="action-btn action-primary" id="btnPrintVisible" title="将当前筛选结果排版为A4纸直接打印或存为PDF">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6"/><rect x="6" y="14" width="12" height="8" rx="1"/></svg>
+            <span>打印当前结果</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- 点选筛选区 -->
+    <section class="filter-panel no-print" aria-label="选择题词库筛选控制区">
+      <div class="search-row">
+        <div class="search-box">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <input type="search" id="searchInput" placeholder="直接搜专业术语或触发词：内外服制、田制不立、东南互保、价格革命、凯恩斯主义" autocomplete="off" />
+        </div>
+        <button type="button" class="reset-btn" id="btnReset">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+          <span>重置筛选</span>
+        </button>
+      </div>
+
+      <div class="dimension-grid">
+        <div class="dimension-row">
+          <div class="dimension-label">
+            <span class="dim-step">1</span>
+            <span>选择时代</span>
+          </div>
+          <div class="pill-track" id="eraTrack" role="radiogroup" aria-label="选择时代">
+            <div class="pill-indicator" aria-hidden="true"></div>
+          </div>
+        </div>
+
+        <div class="dimension-row">
+          <div class="dimension-label">
+            <span class="dim-step">2</span>
+            <span>选择领域</span>
+          </div>
+          <div class="pill-track" id="choiceCategoryTrack" role="radiogroup" aria-label="选择专业术语领域">
+            <div class="pill-indicator" aria-hidden="true"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="active-summary">
+        <div class="summary-left">
+          <span class="summary-label">当前条件</span>
+          <span class="summary-text" id="activeSummaryText">全部时代 · 全部领域</span>
+        </div>
+        <div class="summary-right">
+          <span id="matchCountText">匹配 0 组词典</span>
+          <button type="button" class="text-link-btn" id="btnClearSelection" hidden>清空打印清单</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 打印专用抬头（屏幕隐藏，打印显示） -->
+    <header class="print-only-header" id="printHeader">
+      <div class="print-title-row">
+        <h2>高中历史选择题专业术语速查单</h2>
+        <span class="print-mode-tag" id="printModeTag">精简背诵版</span>
+      </div>
+      <div class="print-meta-row">
+        <span id="printFilterMeta">筛选条件：全部时代 · 全部领域</span>
+        <span id="printDateMeta"></span>
+      </div>
+    </header>
+
+    <!-- 主内容展示区 -->
+    <main class="content-area" id="mainContent">
+      <section class="cards-section">
+        <div class="section-head no-print">
+          <h2>专业术语速查词典（25期完整版）</h2>
+          <span class="section-tip">专业术语 + 白话释义 + 题干触发信号；切换「完整讲评版」显示易混边界与高考讲评细则</span>
+        </div>
+        <div class="cards-grid" id="cardsGrid"></div>
+        <div class="empty-state" id="emptyState" hidden>
+          <p class="empty-title">当前筛选条件下没有匹配的速判词库</p>
+          <p class="empty-desc">建议把“时代”或“词库”放宽为“全部”，或清空搜索词后重试</p>
+          <button type="button" class="action-btn action-primary" id="btnEmptyReset">显示全部词库</button>
+        </div>
+      </section>
+    </main>
+
+    <div class="toast no-print" id="toast" role="status" aria-live="polite" hidden></div>
+  </div>
+
+  <!-- Lucide Icons (ISC License) inline SVGs are embedded directly in HTML/JS -->
+  <script src="./data/choice-bundle.js?v=20261208_6"></script>
+  <script src="./choice.js?v=20261208_6"></script>
+</body>
+</html>
